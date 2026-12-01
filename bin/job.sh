@@ -766,8 +766,8 @@ function PostEmerge() {
 
   # run this as the very last step
   if grep -q 'Use emerge @preserved-rebuild to rebuild packages using these libraries' $tasklog_stripped; then
-    if ! grep -q 'openssl-4' $tasklog_stripped; then
-      if (($(tail -n 7 $taskfile.history | grep -c '@preserved-rebuild') < 3)); then
+    if (($(tail -n 7 $taskfile.history | grep -c '@preserved-rebuild') < 3)); then
+      if ! grep -q 'openssl-4' $tasklog_stripped; then
         add2backlog "@preserved-rebuild"
       fi
     fi
