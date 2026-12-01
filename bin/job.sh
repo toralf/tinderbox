@@ -1109,12 +1109,13 @@ function WorkOnTask() {
       fi
     else
       if [[ $task == "@preserved-rebuild" ]]; then
-        if [[ -z $pkg && $try_again -eq 0 ]]; then
+        if [[ -n $pkg || $try_again -ne 0 ]]; then
+          add2backlog "$task"
+        else
           if ! grep -q 'openssl-4' $tasklog; then
             ReachedEOL "$task failed" $tasklog
           fi
         fi
-        add2backlog "$task"
 
       elif [[ -n $pkg && ! $task =~ $pkgname ]]; then
         if ((RANDOM % 2 < 1)); then
@@ -1144,9 +1145,9 @@ function DetectRepeats() {
 
   if [[ ! $name =~ "_test" ]]; then
     if (($(tail -n 7 $taskfile.history | grep -c '@preserved-rebuild') >= 3)) && grep -q "WARNING:" $tasklog; then
-      #if ! grep -q 'openssl-4' $tasklog; then
+      if ! grep -q 'openssl-4' $tasklog; then
         ReachedEOL "@preserved-rebuild warned too often" $tasklog
-      #fi
+      fi
     fi
   fi
 
