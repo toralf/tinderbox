@@ -4,3 +4,5 @@ Downgrading glibc is not supported and a sure way to destruction.
 OSError: .* No space left on device
 Please switch back to your last valid profile setting
 Your profile is of type split-usr, but your directories
+lto1: internal compiler error: in get_token
+write jobserver: Transport endpoint is not connected

@@ -36,8 +36,6 @@ function CreateCgroup() {
     return 13
   fi
   echo "$$" >$name/cgroup.procs
-
-  # vCPU and memory per image, the cpu value should match "--per-process-limit" of dev-build/steve
   echo "$((cpu * 100000)) 100000" >$name/cpu.max
   echo "64G" >$name/memory.max
   echo "64G" >$name/memory.swap.max
@@ -168,6 +166,11 @@ fi
 
 if [[ $(stat -c '%u' "$mnt") != "0" ]]; then
   echo " wrong ownership of mount point" >&2
+  exit 1
+fi
+
+if [[ ! -e /dev/steve ]]; then
+  echo " steve is not running" >&2
   exit 1
 fi
 
