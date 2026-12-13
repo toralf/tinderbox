@@ -98,7 +98,7 @@ function Bwrap() {
   )
   # for -g work on disk and hope (maybe b/c of copy-on-write ?) to not run into -ENOSPC
   if ! grep -q -F " -g " $mnt/etc/portage/make.conf; then
-    sandbox+=(--size $((32 * 2 ** 30)) --perms 1777 --tmpfs /var/tmp/portage)
+    sandbox+=(--size $((33 * 2 ** 30)) --perms 1777 --tmpfs /var/tmp/portage)
   fi
   if [[ -n $entrypoint ]]; then
     sandbox+=(--new-session)
