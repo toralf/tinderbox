@@ -31,6 +31,7 @@ QA Notice: missing ninja dependencies in
 QA Notice: Package triggers severe warnings which indicate that it
 QA Notice: setuptools warnings detected:
 QA Notice: The following deprecated .egg or .egg-info files were found.
+QA Notice: This package installs one or more .desktop files that do not
 QA Notice: This package seems to install metainfo files into the
 QA Notice: This package uses a very large number of CRATES. Please provide
 shared library .* could not be opened: Dynamic loading not supported
