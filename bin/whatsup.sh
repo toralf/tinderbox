@@ -249,7 +249,7 @@ function Coverage() {
       sort -u >$emerged
 
     # emerged + not_emerged != all e.g. due to unmerges
-    comm -13 $emerged $tmpfile | cut -f 2 -d ' ' -s >$not_emerged
+    comm -13 $emerged $tmpfile >$not_emerged
 
     local n=$(wc -l <$emerged)
     local oldest=$(sort -n ~tinderbox/$i/*/var/tmp/tb/setup.timestamp 2>/dev/null | head -n 1)
