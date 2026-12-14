@@ -371,7 +371,7 @@ function handleFeatureTest() {
 # get the issue and a descriptive title
 function ClassifyIssue() {
   if grep -q -f /mnt/tb/data/CATCH_ISSUES-fatal $pkglog_stripped; then
-    Finish "FATAL issue" $pkglog_stripped
+    ReachedEOL "FATAL issue" $pkglog_stripped
   fi
 
   if [[ -z $workdir ]]; then
