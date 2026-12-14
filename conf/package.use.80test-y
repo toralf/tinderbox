@@ -46,6 +46,7 @@ sys-libs/libnbd                     -go
 #
 # helps
 #
+dev-libs/openssl                    -sctp
 dev-qt/qtmultimedia                 qml
 dev-qt/qttools                      -designer
 media-gfx/imagemagick               truetype

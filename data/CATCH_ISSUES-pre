@@ -5,3 +5,6 @@ No such file or directory: which
 shared library .* could not be opened: Dynamic loading not supported
 which: command not found
 which: No such file or directory
+: No space left
+Error : No space left on device
+OSError: .* No space left on device
