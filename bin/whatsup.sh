@@ -230,7 +230,9 @@ function Coverage() {
   (
     cd /var/db/repos/gentoo
     ls -d *-*/* virtual/*
-  ) | grep -v -F 'metadata.xml' | sort >$tmpfile
+  ) |
+    grep -v -F 'metadata.xml' |
+    sort >$tmpfile
 
   local N=$(wc -l <$tmpfile)
   printf "%5i packages available in ::gentoo\n" $N
@@ -247,10 +249,9 @@ function Coverage() {
       sort -u >$emerged
 
     # emerged + not_emerged != all e.g. due to unmerges
-    diff $emerged $tmpfile | grep '>' | cut -f 2 -d ' ' -s >$not_emerged
+    comm -13 $emerged $tmpfile | cut -f 2 -d ' ' -s >$not_emerged
 
-    local n
-    n=$(wc -l <$emerged)
+    local n=$(wc -l <$emerged)
     local oldest=$(sort -n ~tinderbox/$i/*/var/tmp/tb/setup.timestamp 2>/dev/null | head -n 1)
     local days=0
     if [[ -n $oldest ]]; then
