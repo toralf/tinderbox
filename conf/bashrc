@@ -81,3 +81,9 @@ case ${EBUILD_PHASE} in
     fi
   ;;
 esac
+
+if ! stevie -t >/dev/null; then
+  echo "stevie failed" >&2
+  ls -l /dev/steve 1>&2
+  exit 43
+fi

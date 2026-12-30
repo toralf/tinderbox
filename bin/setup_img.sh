@@ -454,7 +454,7 @@ FFLAGS="\${CFLAGS}"
 
 EOF
 
-  # -j4 was a safe value for a long time, keep it as fallback, if steve is unavailable
+  # -j4 was a safe value for a long time, keep it as fallback, if steve isn't used
   # "j1" is the fallback for packages failing with parallel build
   for j in 1 4; do
     cat <<EOF >./etc/portage/env/j$j
@@ -471,10 +471,9 @@ RUST_TEST_TASKS=$j
 
 EOF
   done
-
   cp ./etc/portage/env/j4 ./etc/portage/env/j4-no-jobserver
 
-  # enrich the j4 by using steve
+  # enrich j4 by using steve
   cat <<EOF >>./etc/portage/env/j4
 MAKEFLAGS="--jobserver-auth=fifo:/dev/steve"
 NINJAOPTS=""
@@ -639,8 +638,6 @@ date
 echo "#setup user" | tee /var/tmp/tb/task
 groupadd -g $(id -g tinderbox) tinderbox
 useradd -g $(id -g tinderbox) -u $(id -u tinderbox) -G portage tinderbox
-emerge -u acct-group/jobserver acct-user/steve
-usermod -a -G jobserver portage
 
 if [[ ! $profile =~ "/musl" ]]; then
   if ((RANDOM % 2 < 1)); then
@@ -709,10 +706,11 @@ fi
 
 date
 echo "#setup tools" | tee /var/tmp/tb/task
-USE="-doc -gui -network-cron -qmanifest" emerge -u app-arch/xz-utils app-portage/smart-live-rebuild app-portage/pfl app-portage/portage-utils app-text/ansifilter app-text/recode www-client/pybugz
+USE="-doc -gui -network-cron -qmanifest" emerge -u app-arch/xz-utils app-portage/smart-live-rebuild app-portage/pfl app-portage/portage-utils app-text/ansifilter app-text/recode dev-build/steve www-client/pybugz
 if [[ $keyword == "~amd64" ]]; then
   emerge -u app-portage/eschwartz-dev-scripts
 fi
+usermod -a -G jobserver portage
 
 if [[ "$cflags" =~ " -g " ]]; then
   date
