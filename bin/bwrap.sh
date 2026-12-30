@@ -37,8 +37,8 @@ function CreateCgroup() {
   fi
   echo "$$" >$name/cgroup.procs
   echo "$((cpu * 100000)) 100000" >$name/cpu.max
-  echo "64G" >$name/memory.max
-  echo "64G" >$name/memory.swap.max
+  echo "84G" >$name/memory.max
+  echo "84G" >$name/memory.swap.max
 }
 
 function RemoveCgroup() {
@@ -98,7 +98,7 @@ function Bwrap() {
   )
   # for -g work on disk and hope (maybe b/c of copy-on-write ?) to not run into -ENOSPC
   if ! grep -q -F " -g " $mnt/etc/portage/make.conf; then
-    sandbox+=(--size $((33 * 2 ** 30)) --perms 1777 --tmpfs /var/tmp/portage)
+    sandbox+=(--size $((40 * 2 ** 30)) --perms 1777 --tmpfs /var/tmp/portage)
   fi
   if [[ -n $entrypoint ]]; then
     sandbox+=(--new-session)
