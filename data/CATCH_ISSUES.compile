@@ -1,5 +1,4 @@
 exec: clang-16: not found
-\*\*\* Cannot open jobserver
 ; ISO C99 and
 Bootstrap comparison failure!
   call to undeclared function

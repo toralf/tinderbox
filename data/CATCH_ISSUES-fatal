@@ -1,6 +1,11 @@
+\*\*\* Cannot open jobserver
+cannot open jobserver /dev/steve: Permission denied
+Could not initialize jobserver:
 Downgrading glibc is not supported and a sure way to destruction.
  Killed signal terminated program
-Please switch back to your last valid profile setting
-Your profile is of type split-usr, but your directories
+Error : No space left on device
 lto1: internal compiler error: in get_token
+: No space left
+OSError: .* No space left on device
+Please switch back to your last valid profile setting
 write jobserver: Transport endpoint is not connected

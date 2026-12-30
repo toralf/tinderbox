@@ -25,12 +25,19 @@ QA Notice: .*backend is deprecated. Please see:
 QA Notice: cargo built package contains possibly vendored code
 QA Notice: CMake 4 detected; building with -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 QA Notice: command not found:
+QA Notice: dev-build/meson required version is
+QA Notice: Files built without respecting LDFLAGS have been detected
 QA Notice: found go.mod file which specifies go
+QA Notice: Found the following implicit function declarations
 QA Notice: Installing libtool files (.la) without corresponding static libraries
 QA Notice: missing ninja dependencies in
+QA Notice: OpenRC shell script appears to use non-POSIX
 QA Notice: Package triggers severe warnings which indicate that it
 QA Notice: setuptools warnings detected:
+QA Notice: The ebuild is installing to one or more unexpected directories
 QA Notice: The following deprecated .egg or .egg-info files were found.
+QA Notice: The following shared libraries lack a SONAME
+QA Notice: This ebuild installs into paths that should be created at runtime
 QA Notice: This package installs one or more .desktop files that do not
 QA Notice: This package seems to install metainfo files into the
 QA Notice: This package uses a very large number of CRATES. Please provide
