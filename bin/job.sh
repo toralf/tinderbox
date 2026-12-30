@@ -68,10 +68,11 @@ function Finish() {
 
 # helper of getNextTask()
 function getNextBacklog() {
+  # 1st rules over everything, mix portage updates 1:5 into setup backlog order
   if [[ -s /var/tmp/tb/backlog.1st ]]; then
     echo "/var/tmp/tb/backlog.1st"
 
-  elif [[ -s /var/tmp/tb/backlog.upd ]] && ((RANDOM % 4 < 1)); then
+  elif [[ -s /var/tmp/tb/backlog.upd ]] && ((RANDOM % 5 == 0)); then
     echo "/var/tmp/tb/backlog.upd"
 
   elif [[ -s /var/tmp/tb/backlog ]]; then
@@ -263,9 +264,11 @@ function collectPortageFiles() {
     set -eu
 
     cd /var/db/pkg
-    if files=$(ls -- */*/BINPKGMD5 2>/dev/null); then
-      cat $files >/tmp/md5sum
-      ls -l $files >/tmp/files
+    shopt -s nullglob
+    files=( */*/BINPKGMD5 )
+    if (( ${#files[@]} > 0 )); then
+      cat "${files[@]}" >/tmp/md5sum
+      ls -l "${files[@]}" >/tmp/files
       paste /tmp/{md5sum,files} | column -t >$issuedir/files/var.db.pkg.binpkgmd5.txt
     fi
   )

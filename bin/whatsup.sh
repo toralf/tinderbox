@@ -229,9 +229,11 @@ function Coverage() {
   tmpfile=$(mktemp /tmp/$(basename $0)_XXXXXX)
   (
     cd /var/db/repos/gentoo
-    ls -d *-*/* virtual/*
+    LC_ALL=C # sort later
+    shopt -s nullglob
+    pkgs=( *-*/*/ virtual/*/ )
+    (( ${#pkgs[@]} )) && printf '%s\n' "${pkgs[@]%/}"
   ) |
-    grep -v -F 'metadata.xml' |
     sort >$tmpfile
 
   local N=$(wc -l <$tmpfile)
@@ -241,7 +243,9 @@ function Coverage() {
     local emerged=~tinderbox/img/packages.$i.emerged.txt
     local not_emerged=~tinderbox/img/packages.$i.not_emerged.txt
 
-    grep -H '::: completed emerge' ~tinderbox/$i/*/var/log/emerge.log 2>/dev/null |
+    # shellcheck disable=SC2038
+    find ~tinderbox/$i/*/var/log/ -maxdepth 1 -name "emerge.log" |
+      xargs -r grep -HF '::: completed emerge' |
       awk '{ print $8 }' |
       sort -u |
       tee ~tinderbox/img/packages-versions.$i.emerged.txt |

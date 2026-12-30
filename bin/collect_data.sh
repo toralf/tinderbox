@@ -14,15 +14,21 @@ fi
 
 tmpfile=$(mktemp /tmp/$(basename $0)_XXXXXX.tmp)
 
-# sam_ : bashrc meson hook
+# sam_: bashrc meson hook
 #
 sort -u ~tinderbox/img/*/var/tmp/sam.txt |
   ansifilter >$tmpfile
 chmod a+r $tmpfile
 mv $tmpfile ~tinderbox/img/sam.txt
 
-# xgqt : big package size
+# xgqt: big package size
 #
+cat <<EOF >$tmpfile
+# needed space under /var/tmp/portage in GiB, sorted desc
+# different values are related to USE flags, -g, +test etc.
+#
+EOF
+
 find ~tinderbox/img/*/var/tmp/big_packages.txt -ignore_readdir_race ! -wholename '*_test*' -exec cat {} + |
   LC_ALL=$LANG perl -wane '
     chomp;
@@ -41,7 +47,7 @@ find ~tinderbox/img/*/var/tmp/big_packages.txt -ignore_readdir_race ! -wholename
         }
         print "\n";
       }
-    }' >$tmpfile
+    }' >>$tmpfile
 chmod a+r $tmpfile
 mv $tmpfile ~tinderbox/img/big_packages.txt
 
