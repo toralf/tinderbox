@@ -5,17 +5,17 @@
     "name": "tm9JS5B4z",
     "namespace": "default",
     "uid": "zptsJPvuqbcuEhNVGf6CWU67vlnhB0arXVPT6YCv9e4X",
-    "resourceVersion": "1784572432836006",
-    "generation": 402,
+    "resourceVersion": "1793044877128020",
+    "generation": 406,
     "creationTimestamp": "2023-03-24T09:30:45Z",
     "labels": {
       "grafana.app/deprecatedInternalID": "5"
     },
     "annotations": {
       "grafana.app/createdBy": "user:u000000001",
-      "grafana.app/saved-from-ui": "Grafana v12.4.3+security-02 (080f7325)",
+      "grafana.app/saved-from-ui": "Grafana v13.2.4 (0e79aef9d9)",
       "grafana.app/updatedBy": "user:u000000001",
-      "grafana.app/updatedTimestamp": "2026-07-20T18:33:52Z"
+      "grafana.app/updatedTimestamp": "2026-10-26T20:01:17Z"
     }
   },
   "spec": {
@@ -41,10 +41,7 @@
           "hide": true,
           "iconColor": "rgba(0, 211, 255, 1)",
           "name": "Annotations & Alerts",
-          "builtIn": true,
-          "legacyOptions": {
-            "type": "dashboard"
-          }
+          "builtIn": true
         }
       }
     ],
@@ -70,7 +67,7 @@
                       "group": "prometheus",
                       "version": "v0",
                       "datasource": {
-                        "name": "XbGvg5aVz"
+                        "name": "afzfqdt58sagwd"
                       },
                       "spec": {
                         "disableTextWrap": false,
@@ -95,7 +92,7 @@
                       "group": "prometheus",
                       "version": "v0",
                       "datasource": {
-                        "name": "XbGvg5aVz"
+                        "name": "afzfqdt58sagwd"
                       },
                       "spec": {
                         "disableTextWrap": false,
@@ -120,7 +117,7 @@
                       "group": "prometheus",
                       "version": "v0",
                       "datasource": {
-                        "name": "XbGvg5aVz"
+                        "name": "afzfqdt58sagwd"
                       },
                       "spec": {
                         "disableTextWrap": false,
@@ -145,7 +142,7 @@
                       "group": "prometheus",
                       "version": "v0",
                       "datasource": {
-                        "name": "XbGvg5aVz"
+                        "name": "afzfqdt58sagwd"
                       },
                       "spec": {
                         "disableTextWrap": false,
@@ -170,12 +167,18 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "timeseries",
-            "version": "12.4.3+security-02",
+            "version": "13.2.4",
             "spec": {
               "options": {
+                "annotations": {
+                  "clustering": -1,
+                  "multiLane": false
+                },
                 "legend": {
                   "calcs": [],
                   "displayMode": "table",
+                  "enableFacetedFilter": false,
+                  "overflow": "ellipsis",
                   "placement": "right",
                   "showLegend": true,
                   "width": 100
@@ -271,7 +274,7 @@
                       "group": "prometheus",
                       "version": "v0",
                       "datasource": {
-                        "name": "XbGvg5aVz"
+                        "name": "afzfqdt58sagwd"
                       },
                       "spec": {
                         "disableTextWrap": false,
@@ -296,7 +299,7 @@
                       "group": "prometheus",
                       "version": "v0",
                       "datasource": {
-                        "name": "XbGvg5aVz"
+                        "name": "afzfqdt58sagwd"
                       },
                       "spec": {
                         "disableTextWrap": false,
@@ -321,7 +324,7 @@
                       "group": "prometheus",
                       "version": "v0",
                       "datasource": {
-                        "name": "XbGvg5aVz"
+                        "name": "afzfqdt58sagwd"
                       },
                       "spec": {
                         "disableTextWrap": false,
@@ -346,12 +349,18 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "timeseries",
-            "version": "12.4.3+security-02",
+            "version": "13.2.4",
             "spec": {
               "options": {
+                "annotations": {
+                  "clustering": -1,
+                  "multiLane": false
+                },
                 "legend": {
                   "calcs": [],
                   "displayMode": "list",
+                  "enableFacetedFilter": false,
+                  "overflow": "ellipsis",
                   "placement": "right",
                   "showLegend": true,
                   "width": 100
@@ -365,6 +374,7 @@
               },
               "fieldConfig": {
                 "defaults": {
+                  "unit": "short",
                   "min": 0,
                   "thresholds": {
                     "mode": "absolute",
@@ -468,7 +478,7 @@
                       "group": "prometheus",
                       "version": "v0",
                       "datasource": {
-                        "name": "XbGvg5aVz"
+                        "name": "afzfqdt58sagwd"
                       },
                       "spec": {
                         "disableTextWrap": false,
@@ -493,7 +503,7 @@
                       "group": "prometheus",
                       "version": "v0",
                       "datasource": {
-                        "name": "XbGvg5aVz"
+                        "name": "afzfqdt58sagwd"
                       },
                       "spec": {
                         "disableTextWrap": false,
@@ -518,12 +528,18 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "timeseries",
-            "version": "12.4.3+security-02",
+            "version": "13.2.4",
             "spec": {
               "options": {
+                "annotations": {
+                  "clustering": -1,
+                  "multiLane": false
+                },
                 "legend": {
                   "calcs": [],
                   "displayMode": "table",
+                  "enableFacetedFilter": false,
+                  "overflow": "ellipsis",
                   "placement": "right",
                   "showLegend": true,
                   "width": 100
@@ -617,7 +633,7 @@
                       "group": "prometheus",
                       "version": "v0",
                       "datasource": {
-                        "name": "XbGvg5aVz"
+                        "name": "afzfqdt58sagwd"
                       },
                       "spec": {
                         "disableTextWrap": false,
@@ -643,7 +659,7 @@
                       "group": "prometheus",
                       "version": "v0",
                       "datasource": {
-                        "name": "XbGvg5aVz"
+                        "name": "afzfqdt58sagwd"
                       },
                       "spec": {
                         "disableTextWrap": false,
@@ -669,12 +685,18 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "timeseries",
-            "version": "12.4.3+security-02",
+            "version": "13.2.4",
             "spec": {
               "options": {
+                "annotations": {
+                  "clustering": -1,
+                  "multiLane": false
+                },
                 "legend": {
                   "calcs": [],
                   "displayMode": "table",
+                  "enableFacetedFilter": false,
+                  "overflow": "ellipsis",
                   "placement": "right",
                   "showLegend": true,
                   "width": 100
@@ -801,7 +823,7 @@
                       "group": "prometheus",
                       "version": "v0",
                       "datasource": {
-                        "name": "XbGvg5aVz"
+                        "name": "afzfqdt58sagwd"
                       },
                       "spec": {
                         "disableTextWrap": false,
@@ -826,12 +848,18 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "timeseries",
-            "version": "12.4.3+security-02",
+            "version": "13.2.4",
             "spec": {
               "options": {
+                "annotations": {
+                  "clustering": -1,
+                  "multiLane": false
+                },
                 "legend": {
                   "calcs": [],
                   "displayMode": "table",
+                  "enableFacetedFilter": false,
+                  "overflow": "ellipsis",
                   "placement": "right",
                   "showLegend": true,
                   "sortBy": "Name",
@@ -928,7 +956,7 @@
                       "group": "prometheus",
                       "version": "v0",
                       "datasource": {
-                        "name": "XbGvg5aVz"
+                        "name": "afzfqdt58sagwd"
                       },
                       "spec": {
                         "disableTextWrap": false,
@@ -957,7 +985,7 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "barchart",
-            "version": "12.4.3+security-02",
+            "version": "13.2.4",
             "spec": {
               "options": {
                 "barRadius": 0,
@@ -967,6 +995,7 @@
                 "legend": {
                   "calcs": [],
                   "displayMode": "list",
+                  "overflow": "ellipsis",
                   "placement": "right",
                   "showLegend": true,
                   "width": 280
@@ -1051,7 +1080,7 @@
                       "group": "prometheus",
                       "version": "v0",
                       "datasource": {
-                        "name": "XbGvg5aVz"
+                        "name": "afzfqdt58sagwd"
                       },
                       "spec": {
                         "disableTextWrap": false,
@@ -1077,7 +1106,7 @@
                       "group": "prometheus",
                       "version": "v0",
                       "datasource": {
-                        "name": "XbGvg5aVz"
+                        "name": "afzfqdt58sagwd"
                       },
                       "spec": {
                         "disableTextWrap": false,
@@ -1103,12 +1132,18 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "timeseries",
-            "version": "12.4.3+security-02",
+            "version": "13.2.4",
             "spec": {
               "options": {
+                "annotations": {
+                  "clustering": -1,
+                  "multiLane": false
+                },
                 "legend": {
                   "calcs": [],
                   "displayMode": "table",
+                  "enableFacetedFilter": false,
+                  "overflow": "ellipsis",
                   "placement": "right",
                   "showLegend": true,
                   "width": 100
@@ -1235,7 +1270,7 @@
                       "group": "prometheus",
                       "version": "v0",
                       "datasource": {
-                        "name": "XbGvg5aVz"
+                        "name": "afzfqdt58sagwd"
                       },
                       "spec": {
                         "disableTextWrap": false,
@@ -1260,12 +1295,18 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "timeseries",
-            "version": "12.4.3+security-02",
+            "version": "13.2.4",
             "spec": {
               "options": {
+                "annotations": {
+                  "clustering": -1,
+                  "multiLane": false
+                },
                 "legend": {
                   "calcs": [],
                   "displayMode": "table",
+                  "enableFacetedFilter": false,
+                  "overflow": "ellipsis",
                   "placement": "right",
                   "showLegend": true,
                   "width": 100
@@ -1356,7 +1397,7 @@
                       "group": "prometheus",
                       "version": "v0",
                       "datasource": {
-                        "name": "XbGvg5aVz"
+                        "name": "afzfqdt58sagwd"
                       },
                       "spec": {
                         "disableTextWrap": false,
@@ -1381,12 +1422,18 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "timeseries",
-            "version": "12.4.3+security-02",
+            "version": "13.2.4",
             "spec": {
               "options": {
+                "annotations": {
+                  "clustering": -1,
+                  "multiLane": false
+                },
                 "legend": {
                   "calcs": [],
                   "displayMode": "list",
+                  "enableFacetedFilter": false,
+                  "overflow": "ellipsis",
                   "placement": "right",
                   "showLegend": true,
                   "sortBy": "Name",
@@ -1482,7 +1529,7 @@
                       "group": "prometheus",
                       "version": "v0",
                       "datasource": {
-                        "name": "XbGvg5aVz"
+                        "name": "afzfqdt58sagwd"
                       },
                       "spec": {
                         "disableTextWrap": false,
@@ -1507,7 +1554,7 @@
                       "group": "prometheus",
                       "version": "v0",
                       "datasource": {
-                        "name": "XbGvg5aVz"
+                        "name": "afzfqdt58sagwd"
                       },
                       "spec": {
                         "disableTextWrap": false,
@@ -1532,7 +1579,7 @@
                       "group": "prometheus",
                       "version": "v0",
                       "datasource": {
-                        "name": "XbGvg5aVz"
+                        "name": "afzfqdt58sagwd"
                       },
                       "spec": {
                         "disableTextWrap": false,
@@ -1557,12 +1604,18 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "timeseries",
-            "version": "12.4.3+security-02",
+            "version": "13.2.4",
             "spec": {
               "options": {
+                "annotations": {
+                  "clustering": -1,
+                  "multiLane": false
+                },
                 "legend": {
                   "calcs": [],
                   "displayMode": "list",
+                  "enableFacetedFilter": false,
+                  "overflow": "ellipsis",
                   "placement": "right",
                   "showLegend": true,
                   "width": 100
@@ -1683,7 +1736,7 @@
                       "group": "prometheus",
                       "version": "v0",
                       "datasource": {
-                        "name": "XbGvg5aVz"
+                        "name": "afzfqdt58sagwd"
                       },
                       "spec": {
                         "disableTextWrap": false,
@@ -1708,12 +1761,18 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "timeseries",
-            "version": "12.4.3+security-02",
+            "version": "13.2.4",
             "spec": {
               "options": {
+                "annotations": {
+                  "clustering": -1,
+                  "multiLane": false
+                },
                 "legend": {
                   "calcs": [],
                   "displayMode": "table",
+                  "enableFacetedFilter": false,
+                  "overflow": "ellipsis",
                   "placement": "right",
                   "showLegend": true,
                   "width": 100
@@ -2047,9 +2106,7 @@
       "to": "now",
       "autoRefresh": "auto",
       "autoRefreshIntervals": [
-        "5s",
-        "10s",
-        "30s",
+        "15s",
         "1m",
         "5m",
         "15m",
@@ -2080,7 +2137,7 @@
             "group": "prometheus",
             "version": "v0",
             "datasource": {
-              "name": "XbGvg5aVz"
+              "name": "afzfqdt58sagwd"
             },
             "spec": {
               "qryType": 1,
@@ -2115,7 +2172,7 @@
             "group": "prometheus",
             "version": "v0",
             "datasource": {
-              "name": "XbGvg5aVz"
+              "name": "afzfqdt58sagwd"
             },
             "spec": {
               "qryType": 1,
@@ -2150,7 +2207,7 @@
             "group": "prometheus",
             "version": "v0",
             "datasource": {
-              "name": "XbGvg5aVz"
+              "name": "afzfqdt58sagwd"
             },
             "spec": {
               "qryType": 1,
