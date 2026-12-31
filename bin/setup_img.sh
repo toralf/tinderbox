@@ -308,7 +308,7 @@ EOF
   if ! git clone -q --depth=1 https://github.com/gentoo-mirror/gentoo.git 2>&1; then
     # take the most up-to-date source
     local source=$(ls -td ~/img/*/$reposdir/gentoo $reposdir/gentoo/ | head -n 1)
-    cp -ar --reflink=auto $source .
+    cp -a --reflink=auto $source .
   fi
 
   cd ./gentoo
@@ -424,7 +424,7 @@ function CompilePortageFiles() {
 
   echo "$(date) ${FUNCNAME[0]} ..."
 
-  cp -r $tbhome/tb/patches ./etc/portage
+  cp -a $tbhome/tb/patches ./etc/portage
   for d in env package.{env,unmask}; do
     [[ ! -d ./etc/portage/$d ]] && mkdir ./etc/portage/$d
   done
@@ -523,7 +523,7 @@ EOF
       fi
     done
 
-  echo "$(cpuid2cpuflags)" >./etc/portage/package.use/99cpuflags
+  cpuid2cpuflags >./etc/portage/package.use/99cpuflags
 
   for f in "$tbhome"/tb/conf/profile.*; do
     local target=./etc/portage/profile/$(basename $f | sed -e 's,profile.,,')

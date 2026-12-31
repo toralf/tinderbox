@@ -75,14 +75,14 @@ fi
 
 if pid_emerge=$(
   set -o pipefail
-  pstree -pa $pid_bwrap | grep 'emerge,' | grep -m 1 -Eo ',([[:digit:]]+) ' | tr -d ','
+  grep -m 1 -Eo 'emerge,[[:digit:]]+' < <(pstree -pa "$pid_bwrap") | cut -d ',' -f 2 -s
 ); then
   echo " kill emerge $pid_emerge"
   killPid $pid_emerge
 
 elif pid_setup=$(
   set -o pipefail
-  pstree -pa $pid_bwrap | grep 'setup.sh,' | grep -m 1 -Eo ',([[:digit:]]+) ' | tr -d ','
+  grep -m 1 -Eo 'setup\.sh,[[:digit:]]+' < <(pstree -pa "$pid_bwrap") | cut -d ',' -f 2 -s
 ); then
   echo " kill setup.sh $pid_setup"
   killPid $pid_setup
