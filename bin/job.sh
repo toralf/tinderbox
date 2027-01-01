@@ -265,8 +265,8 @@ function collectPortageFiles() {
 
     cd /var/db/pkg
     shopt -s nullglob
-    files=( */*/BINPKGMD5 )
-    if (( ${#files[@]} > 0 )); then
+    files=(*/*/BINPKGMD5)
+    if ((${#files[@]} > 0)); then
       cat "${files[@]}" >/tmp/md5sum
       ls -l "${files[@]}" >/tmp/files
       paste /tmp/{md5sum,files} | column -t >$issuedir/files/var.db.pkg.binpkgmd5.txt

@@ -231,8 +231,8 @@ function Coverage() {
     cd /var/db/repos/gentoo
     LC_ALL=C # sort later
     shopt -s nullglob
-    pkgs=( *-*/*/ virtual/*/ )
-    (( ${#pkgs[@]} )) && printf '%s\n' "${pkgs[@]%/}"
+    pkgs=(*-*/*/ virtual/*/)
+    ((${#pkgs[@]})) && printf '%s\n' "${pkgs[@]%/}"
   ) |
     sort >$tmpfile
 
